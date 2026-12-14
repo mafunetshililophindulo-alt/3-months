@@ -416,6 +416,8 @@ IMAGES ARE IN THE SAME FOLDER AS index.html.
 
 const P = [
 
+
+
 ["WhatsApp Image 2026-12-14 at 08.22.11.jpeg",
 "holding you close"],
 
@@ -429,7 +431,7 @@ const P = [
 "Always going places together"],
 
 ["WhatsApp Image 2026-12-14 at 08.26.42.jpeg",
-"Same lock screen, same hearts.. "you copied" "],
+'Same lock screen, same hearts.. "you copied"'],
 
 ["WhatsApp Image 2026-12-14 at 08.26.43 (1).jpeg",
 "Adventure looks good on us"],
@@ -478,101 +480,95 @@ const cols = document.getElementById("cols");
 const lb = document.getElementById("lb");
 const lbi = lb.querySelector("img");
 
-P.forEach(([filename,caption]) => {
+P.forEach(([filename, caption]) => {
 
-const d = document.createElement("div");
+    const d = document.createElement("div");
+    d.className = "ph r";
 
-d.className = "ph r";
+    const img = document.createElement("img");
+    img.src = filename;
+    img.alt = caption;
+    img.loading = "lazy";
 
-const img = document.createElement("img");
-img.src = filename;
-img.alt = caption;
-img.loading = "lazy";
+    const span = document.createElement("span");
+    span.textContent = caption;
 
-const span = document.createElement("span");
-span.textContent = caption;
+    d.appendChild(img);
+    d.appendChild(span);
 
-d.appendChild(img);
-d.appendChild(span);
+    d.onclick = () => {
+        lbi.src = filename;
+        lbi.alt = caption;
+        lb.classList.add("on");
+    };
 
-d.onclick = () => {
-lbi.src = filename;
-lbi.alt = caption;
-lb.classList.add("on");
-};
-
-cols.appendChild(d);
+    cols.appendChild(d);
 
 });
 
 /* CLOSE PHOTO VIEWER */
 
 lb.onclick = () => {
-lb.classList.remove("on");
+    lb.classList.remove("on");
 };
 
 /* OPENING ANIMATION */
 
 document.body.style.overflow = "hidden";
 
-function hearts(n){
+function hearts(n) {
 
-for(let i=0;i<n;i++){
+    for (let i = 0; i < n; i++) {
 
-const h = document.createElement("span");
+        const h = document.createElement("span");
 
-h.className = "heart";
-h.textContent = "\u2665";
+        h.className = "heart";
+        h.textContent = "\u2665";
 
-h.style.left = Math.random()*100+"vw";
+        h.style.left = Math.random() * 100 + "vw";
 
-h.style.fontSize =
-(12+Math.random()*26)+"px";
+        h.style.fontSize =
+            (12 + Math.random() * 26) + "px";
 
-h.style.animationDuration =
-(5+Math.random()*5)+"s";
+        h.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
 
-h.style.animationDelay =
-(Math.random()*2)+"s";
+        h.style.animationDelay =
+            (Math.random() * 2) + "s";
 
-document.body.appendChild(h);
+        document.body.appendChild(h);
 
-setTimeout(()=>h.remove(),11000);
+        setTimeout(() => h.remove(), 11000);
 
-}
+    }
 
 }
 
 document.getElementById("open").onclick = () => {
 
-hearts(26);
+    hearts(26);
 
-const intro = document.getElementById("intro");
+    const intro = document.getElementById("intro");
 
-intro.classList.add("gone");
+    intro.classList.add("gone");
 
-document.body.style.overflow = "";
+    document.body.style.overflow = "";
 
 };
 
 /* SCROLL ANIMATION */
 
 const io = new IntersectionObserver(
-entries => entries.forEach(entry => {
+    entries => entries.forEach(entry => {
 
-if(entry.isIntersecting){
-entry.target.classList.add("in");
-}
+        if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+        }
 
-}),
-{threshold:.1}
+    }),
+    { threshold: 0.1 }
 );
 
 document.querySelectorAll(".r").forEach(
-element => io.observe(element)
+    element => io.observe(element)
 );
-
-</script>
-
-</body>
-</html>
